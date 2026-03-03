@@ -1,0 +1,18 @@
+cd ~/Desktop/ufc-damage-predictor
+
+cat > .gitignore <<'EOF'
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+videos/
+outputs/
+*.mp4
+*.mov
+*.avi
+
+# model weights / ML artifacts
+*.pt
+runs/
+EOF
