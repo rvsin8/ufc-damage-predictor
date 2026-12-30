@@ -1,11 +1,19 @@
-A computer-vision fight analysis pipeline that takes an input video, tracks both fighters in real time, detects strike events, updates a running “damage/state” model, and overlays a live dashboard (strikes, damage, and win probability) onto the exported annotated video. It uses YOLOv8’s built-in tracking to maintain fighter identities across frames, with a skin-tone signature fallback to keep “Fighter A/B” consistent when tracking IDs drift. 
+# UFC video overlay experiment (archived prototype)
 
-Core features
-Person detection + tracking: YOLOv8 track() to follow fighters frame-to-frame (with filtering to keep full-body detections). 
+This is an early OpenCV/Ultralytics experiment that overlays heuristic bounding boxes, event counters and an internal state score on local combat-sports footage.
 
-Identity stabilization: assigns “A vs B” using early-frame left/right + a skin signature heuristic for reassignment later. 
+**Not a validated damage, injury, scoring or win-probability predictor.** The source uses distance-based event heuristics and skin-color comparisons for identity reassignment; neither has been shown reliable or fair. The original footage, trained detector weights, labeled evaluation data and reproducible environment are absent. No performance or clinical claims are supported. There is no live prediction service.
 
-Strike detection + scoring: custom StrikeDetector infers attacker and damage; updates each fighter’s state (landed strikes, damage taken). 
+## Source archive
 
-Live overlay dashboard: renders fighter stats and a computed win probability every frame, then writes to an MP4 output. 
+- `src/main.py`: local video-processing prototype.
+- `src/strike_detection.py`, `src/damage_model.py`, `src/predictor.py`: experimental heuristic source, not calibrated models.
+- `src/dashboard_renderer.py`: legacy visualization.
 
+The source is retained for historical learning. No new inference, footage acquisition, or model improvement was performed. A standard-library syntax check is possible without importing dependencies, acquiring footage or running inference:
+
+```sh
+python -B -c 'import ast,pathlib; files=sorted(pathlib.Path("src").glob("*.py")); [ast.parse(p.read_text()) for p in files]; print(f"{len(files)} source files parsed (syntax only)")'
+```
+
+An actual runtime and evaluation are not established. Do not use the scores to assess physical harm, officiate, make medical decisions, or guide betting.
